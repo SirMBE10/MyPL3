@@ -1,17 +1,88 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
-        {% block stylesheets %}
-        {% endblock %}
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}MyPremierLeague{% endblock %}</title>
 
-        {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
-        {% endblock %}
-    </head>
-    <body>
-        {% block body %}{% endblock %}
-    </body>
+    {% block stylesheets %}
+        <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+        {# Ajout de FontAwesome pour les petites icônes #}
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    {% endblock %}
+
+    {% block javascripts %}
+        <script src="{{ asset('js/main.js') }}" defer></script>
+    {% endblock %}
+</head>
+<body>
+
+<header class="main-header">
+    <div class="header-left">
+        <img src="{{ asset('img/premier-league-logo.png') }}" class="logo" alt="Logo Premier League">
+        <span class="site-name">MyPremierLeague</span>
+    </div>
+
+    <button class="nav-toggle" id="navToggle">☰</button>
+
+    <nav class="header-nav">
+        <a href="{{ path('app_home') }}">Home</a>
+        <a href="{{ path('app_match_videos') }}">Résumés</a>
+        <a href="{{ path('app_match') }}">Matches</a>
+        <a href="{{ path('app_classement') }}">Classement</a>
+        <a href="{{ path('app_stats') }}">Stats</a>
+
+        {% if app.user %}
+            <a href="{{ path('app_profile') }}">Mon Profil</a>
+        {% endif %}
+
+        {% if is_granted('ROLE_ADMIN') %}
+            <a href="{{ path('app_admin_dashboard') }}" style="color: #ffff00;">
+                <i class="fas fa-cog"></i> Admin
+            </a>
+        {% endif %}
+    </nav>
+
+    <div class="header-right">
+        {% if app.user %}
+            <div class="user-nav" style="display: flex; align-items: center; gap: 15px;">
+                <a href="{{ path('app_profile') }}" style="display: flex; align-items: center; gap: 10px; text-decoration: none;">
+                    <span style="color: white; font-weight: bold;">{{ app.user.pseudo }}</span>
+
+                    <div style="position: relative; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--pl-accent); background: #333; display: flex; align-items: center; justify-content: center; overflow: hidden;">
+                        {% if app.user.profilePicture %}
+                            <img src="{{ asset('uploads/profiles/' ~ app.user.profilePicture) }}"
+                                 style="width: 100%; height: 100%; object-fit: cover;" alt="Profil">
+                        {% else %}
+                            {# PETIT BONHOMME PAR DÉFAUT (FontAwesome) #}
+                            <i class="fas fa-user" style="color: #888; font-size: 1.2rem;"></i>
+                        {% endif %}
+
+                        <div style="position: absolute; bottom: 0; right: 0; width: 10px; height: 10px; background: #00ff00; border-radius: 50%; border: 2px solid #111;"></div>
+                    </div>
+                </a>
+                <a href="{{ path('app_logout') }}" class="logout-btn">Quitter</a>
+            </div>
+        {% else %}
+            {# --- UTILISATEUR DÉCONNECTÉ --- #}
+            <div class="auth-nav">
+                <a href="{{ path('app_login') }}" class="login-btn">Connexion</a>
+                <a href="{{ path('app_register') }}" class="register-link" style="margin-left: 10px; color: white; text-decoration: none; font-size: 0.9rem; opacity: 0.8;">S'inscrire</a>
+            </div>
+        {% endif %}
+    </div>
+</header>
+
+{# AFFICHAGE DES MESSAGES FLASH (Succès / Erreur) #}
+{% for label, messages in app.flashes %}
+    {% for message in messages %}
+        <div class="flash-message" style="padding: 15px; margin: 10px auto; max-width: 800px; border-radius: 8px; text-align: center;
+            background: {{ label == 'success' ? '#28a745' : '#dc3545' }}; color: white; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endfor %}
+
+{% block body %}{% endblock %}
+
+</body>
 </html>

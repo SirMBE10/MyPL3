@@ -1,0 +1,142 @@
+[
+    {
+        "gameweek": 32,
+        "kickoff": "2026-04-10T19:00:00Z",
+        "home": {
+            "name": "West Ham",
+            "short": "WHU"
+        },
+        "away": {
+            "name": "Wolves",
+            "short": "WOL"
+        },
+        "home_logo": "westham.png",
+        "away_logo": "wolves.png"
+    },
+    {
+        "gameweek": 32,
+        "kickoff": "2026-04-11T11:30:00Z",
+        "home": {
+            "name": "Arsenal",
+            "short": "ARS"
+        },
+        "away": {
+            "name": "Bournemouth",
+            "short": "BOU"
+        },
+        "home_logo": "arsenal.png",
+        "away_logo": "bournemouth.png"
+    },
+    {
+        "gameweek": 32,
+        "kickoff": "2026-04-11T14:00:00Z",
+        "home": {
+            "name": "Brentford",
+            "short": "BRE"
+        },
+        "away": {
+            "name": "Everton",
+            "short": "EVE"
+        },
+        "home_logo": "brentford.png",
+        "away_logo": "everton.png"
+    },
+    {
+        "gameweek": 32,
+        "kickoff": "2026-04-11T14:00:00Z",
+        "home": {
+            "name": "Burnley",
+            "short": "BUR"
+        },
+        "away": {
+            "name": "Brighton",
+            "short": "BHA"
+        },
+        "home_logo": "burnley.png",
+        "away_logo": "brighton.png"
+    },
+    {
+        "gameweek": 32,
+        "kickoff": "2026-04-11T16:30:00Z",
+        "home": {
+            "name": "Liverpool",
+            "short": "LIV"
+        },
+        "away": {
+            "name": "Fulham",
+            "short": "FUL"
+        },
+        "home_logo": "liverpool.png",
+        "away_logo": "fulham.png"
+    },
+    {
+        "gameweek": 32,
+        "kickoff": "2026-04-12T13:00:00Z",
+        "home": {
+            "name": "Crystal Palace",
+            "short": "CRY"
+        },
+        "away": {
+            "name": "Newcastle",
+            "short": "NEW"
+        },
+        "home_logo": "crystalpalace.png",
+        "away_logo": "newcastle.png"
+    },
+    {
+        "gameweek": 32,
+        "kickoff": "2026-04-12T13:00:00Z",
+        "home": {
+            "name": "Nott'm Forest",
+            "short": "NFO"
+        },
+        "away": {
+            "name": "Aston Villa",
+            "short": "AVL"
+        },
+        "home_logo": "nottingham.png",
+        "away_logo": "astonvilla.png"
+    },
+    {
+        "gameweek": 32,
+        "kickoff": "2026-04-12T13:00:00Z",
+        "home": {
+            "name": "Sunderland",
+            "short": "SUN"
+        },
+        "away": {
+            "name": "Spurs",
+            "short": "TOT"
+        },
+        "home_logo": "sunderland.png",
+        "away_logo": "tottenham.png"
+    },
+    {
+        "gameweek": 32,
+        "kickoff": "2026-04-12T15:30:00Z",
+        "home": {
+            "name": "Chelsea",
+            "short": "CHE"
+        },
+        "away": {
+            "name": "Man City",
+            "short": "MCI"
+        },
+        "home_logo": "chelsea.png",
+        "away_logo": "manchestercity.png"
+    },
+    {
+        "gameweek": 32,
+        "kickoff": "2026-04-13T19:00:00Z",
+        "home": {
+            "name": "Man Utd",
+            "short": "MUN"
+        },
+        "away": {
+            "name": "Leeds",
+            "short": "LEE"
+        },
+        "home_logo": "manchesterunited.png",
+        "away_logo": "leeds.png"
+    }
+]

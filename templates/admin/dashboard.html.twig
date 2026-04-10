@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <main class="content">
+        <h2 class="section-title">🛠️ Panel Administration</h2>
+        <p>Bienvenue dans la zone secrète. Seuls les administrateurs voient cette page.</p>
+
+
+        <div class="profile-box" style="margin-bottom: 30px; background: rgba(223, 0, 107, 0.1); border: 1px solid var(--pl-accent);">
+            <h3 style="color: white; margin-bottom: 15px;">📽️ Ajouter un résumé vidéo</h3>
+
+            <form action="{{ path('app_admin_video_add') }}" method="POST" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <input type="text" name="title" placeholder="Titre du match (ex: Arsenal - Man City)" required
+                       style="flex: 1; min-width: 200px; padding: 10px; border-radius: 5px; border: 1px solid #333; background: #1a1a1a; color: white;">
+
+                <input type="url" name="url" placeholder="URL YouTube complète" required
+                       style="flex: 1; min-width: 250px; padding: 10px; border-radius: 5px; border: 1px solid #333; background: #1a1a1a; color: white;">
+
+                <button type="submit" class="login-btn" style="width: auto; padding: 10px 25px;">Ajouter</button>
+            </form>
+        </div>
+
+        <div class="profile-box" style="margin-top: 30px;">
+            <h3>Gestion des Utilisateurs</h3>
+            <table class="pl-table">
+                <thead>
+                <tr>
+                    <th>Pseudo</th>
+                    <th>Email</th>
+                    <th>Club Favori</th>
+                    <th>Rôles</th>
+                    <th>Actions</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for user in users %}
+                    <tr>
+                        <td>{{ user.pseudo }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ user.clubFavori }}</td>
+                        <td>{{ user.roles|join(', ') }}</td>
+                        <td>
+                            {# Bouton de suppression pour valider l'étape "Delete" du prof #}
+                            <button class="form-badge form-D" style="width: auto; padding: 5px 10px; cursor: pointer;">
+                                Supprimer
+                            </button>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </main>
+{% endblock %}

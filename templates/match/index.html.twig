@@ -1,0 +1,85 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Calendrier Premier League{% endblock %}
+
+{% block body %}
+    <main class="content">
+
+        <h1>Calendrier Premier League</h1>
+
+        {# === GW CONTROLS === #}
+        <div class="gw-controls">
+            {% if current_gw > 1 %}
+                <a href="{{ path('app_match', {gw: current_gw - 1}) }}">
+                    <button type="button">← Journée {{ current_gw - 1 }}</button>
+                </a>
+            {% endif %}
+
+            <form action="{{ path('app_match') }}" method="get" style="display:inline;">
+                <select name="gw" onchange="this.form.submit()">
+                    {% for i in range(1, 38) %}
+                        <option value="{{ i }}" {% if i == current_gw %}selected{% endif %}>
+                            Journée {{ i }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </form>
+
+            {% if current_gw < 38 %}
+                <a href="{{ path('app_match', {gw: current_gw + 1}) }}">
+                    <button type="button">Journée {{ current_gw + 1 }} →</button>
+                </a>
+            {% endif %}
+        </div>
+
+        {# === MATCH LIST === #}
+        <div class="match-list">
+            {% for match in matches %}
+                <div class="match-row">
+
+                    {# Équipe Gauche (Domicile) #}
+                    <div class="team-block left-team">
+                        {# Utilisation de .name car .short n'existe pas dans ton JSON #}
+                        {% if clubLogos[match.home.name] is defined %}
+                            <img src="{{ asset('img/clubs/' ~ clubLogos[match.home.name]) }}"
+                                 class="club-small" alt="Logo {{ match.home.name }}">
+                        {% else %}
+                            <img src="{{ asset('img/premier-league-logo.png') }}"
+                                 class="club-small" alt="PL">
+                        {% endif %}
+                        <span class="match-team">{{ match.home.name }}</span>
+                    </div>
+
+                    {# Bloc Score #}
+                    <div class="score-block">
+                        {% if match.finished %}
+                            <strong>{{ match.score_h }} - {{ match.score_a }}</strong>
+                        {% else %}
+                            <span class="vs-badge">VS</span>
+                        {% endif %}
+                    </div>
+
+                    {# Équipe Droite (Extérieur) #}
+                    <div class="team-block right-team">
+                        <span class="match-team">{{ match.away.name }}</span>
+                        {% if clubLogos[match.away.name] is defined %}
+                            <img src="{{ asset('img/clubs/' ~ clubLogos[match.away.name]) }}"
+                                 class="club-small" alt="Logo {{ match.away.name }}">
+                        {% else %}
+                            <img src="{{ asset('img/premier-league-logo.png') }}"
+                                 class="club-small" alt="PL">
+                        {% endif %}
+                    </div>
+
+                </div> {# Fin de match-row #}
+
+            {% else %}
+                <div class="match-row" style="justify-content: center;">
+                    <p>Aucun match trouvé pour la journée {{ current_gw }}.</p>
+                </div>
+            {% endfor %}
+        </div>
+
+
+    </main>
+{% endblock %}

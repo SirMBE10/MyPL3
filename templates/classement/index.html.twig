@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Classement Premier League{% endblock %}
+
+{% block body %}
+    <main class="content">
+        <h1>Classement Premier League</h1>
+
+        <table class="pl-table">
+            <tr>
+                <th>#</th>
+                <th>Équipe</th>
+                <th>J</th>
+                <th>G</th>
+                <th>N</th>
+                <th>P</th>
+                <th>BP</th>
+                <th>BC</th>
+                <th>Diff</th>
+                <th>Pts</th>
+            </tr>
+
+            {% for team in teams %}
+                <tr>
+                    {# Twig compte automatiquement le tour de boucle grâce à loop.index #}
+                    <td>{{ loop.index }}</td>
+
+                    <td>
+                        {# On vérifie si le logo existe dans notre liste #}
+                        {% if clubLogos[team.short] is defined %}
+                            <img src="{{ asset('img/clubs/' ~ clubLogos[team.short]) }}" class="club-logo" alt="">
+                        {% endif %}
+
+                        {{ team.name }}
+                    </td>
+
+                    <td>{{ team.played }}</td>
+                    <td>{{ team.wins }}</td>
+                    <td>{{ team.draws }}</td>
+                    <td>{{ team.losses }}</td>
+                    <td>{{ team.goals_for }}</td>
+                    <td>{{ team.goals_against }}</td>
+                    <td>{{ team.goal_difference }}</td>
+                    <td><strong>{{ team.points }}</strong></td>
+                </tr>
+            {% endfor %}
+
+        </table>
+    </main>
+{% endblock %}

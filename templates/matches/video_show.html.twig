@@ -1,0 +1,74 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <main class="content">
+        <div class="page-overlay">
+            <h2 class="section-title">{{ video.title }}</h2>
+
+            {# Lecteur Vidéo #}
+            <div style="max-width: 900px; margin: 0 auto;">
+                <div style="position: relative; padding-bottom: 56.25%; height: 0; border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.5); background: #000;">
+                    <iframe
+                        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
+                        src="https://www.youtube.com/embed/{{ video.youtubeId }}?rel=0"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                {# BOUTON D'ACCÈS DIRECT YOUTUBE (En cas de blocage) #}
+                <div style="text-align: center; margin-top: 20px;">
+                    <p style="color: #888; font-size: 0.85rem; margin-bottom: 10px;">
+                        ℹ️ Si la vidéo affiche "Indisponible", c'est une restriction de la Premier League.
+                    </p>
+                    <a href="https://www.youtube.com/watch?v={{ video.youtubeId }}"
+                       target="_blank"
+                       class="login-btn"
+                       style="background: #FF0000; display: inline-flex; align-items: center; gap: 10px; padding: 12px 25px; text-decoration: none; border: none;">
+                        <svg style="width: 20px; fill: white;" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        Regarder sur YouTube
+                    </a>
+                </div>
+
+                {# Espace Commentaires #}
+                <div class="comments-section" style="margin-top: 40px; text-align: left;">
+                    <h3 style="color: var(--pl-accent); margin-bottom: 20px;">
+                        💬 Commentaires ({{ video.comments|length }})
+                    </h3>
+
+                    {% if app.user %}
+                        <form method="POST" style="margin-bottom: 30px; background: rgba(255,255,255,0.05); padding: 20px; border-radius: 10px;">
+                        <textarea name="content" placeholder="Ajoutez un commentaire..."
+                                  style="width: 100%; background: #1a1a1a; color: white; border: 1px solid #333; padding: 15px; border-radius: 8px; min-height: 100px;"></textarea>
+                            <button type="submit" class="login-btn" style="margin-top: 10px; width: auto; padding: 10px 30px;">Publier</button>
+                        </form>
+                    {% else %}
+                        <p style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 8px;">
+                            Veuillez vous <a href="{{ path('app_login') }}" style="color: var(--pl-accent);">connecter</a> pour commenter.
+                        </p>
+                    {% endif %}
+
+                    <div class="comments-list">
+                        {% for comment in video.comments|sort((a, b) => b.createdAt <=> a.createdAt) %}
+                            <div style="background: rgba(255,255,255,0.03); padding: 15px; border-radius: 10px; margin-bottom: 15px; border-left: 4px solid var(--pl-accent);">
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <strong style="color: white;">{{ comment.author.pseudo }}</strong>
+                                    <small style="opacity: 0.5;">{{ comment.createdAt|date('d/m à H:i') }}</small>
+                                </div>
+                                <p style="margin-top: 8px; color: #ccc; line-height: 1.5;">{{ comment.content }}</p>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <img src="{{ comment.author.profilePicture ? asset('uploads/profiles/' ~ comment.author.profilePicture) : asset('images/default-avatar.png') }}"
+                                     style="width: 30px; height: 30px; border-radius: 50%; object-fit: cover;">
+                                <strong style="color: white;">{{ comment.author.pseudo }}</strong>
+                            </div>
+                        {% else %}
+                            <p style="opacity: 0.5; text-align: center;">Soyez le premier à donner votre avis !</p>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+{% endblock %}

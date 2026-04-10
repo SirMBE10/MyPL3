@@ -1,0 +1,53 @@
+<div class="stats-podium">
+    {% for p in players|slice(0, 3) %}
+        <div class="podium-card rank-{{ loop.index }}">
+            {# L'API FPL donne le code photo. On l'utilise pour charger l'image officielle #}
+            <img src="https://resources.premierleague.com/premierleague/photos/players/250x250/p{{ p.code }}.png"
+                 class="player-photo-big"
+                 onerror="this.src='{{ asset('img/premier-league-logo.png') }}'">
+
+            <div class="podium-info">
+                <div class="podium-name" style="font-weight: bold;">{{ p.first_name }} {{ p.second_name }}</div>
+                <div class="podium-value">
+                    {{ attribute(p, key) }} <small>{{ label }}</small>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+<hr class="podium-divider">
+
+<table class="pl-table" style="width: 100%;">
+    <thead>
+    <tr>
+        <th>Rang</th>
+        <th style="text-align: left;">Joueur</th>
+        <th>Club</th>
+        <th style="text-align: right;">{{ label }}</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for p in players|slice(3, 7) %}
+        <tr>
+            <td width="50"><strong>#{{ loop.index + 3 }}</strong></td>
+            <td>
+                <div class="player-cell" style="display: flex; align-items: center; gap: 10px;">
+                    <img src="https://resources.premierleague.com/premierleague/photos/players/250x250/p{{ p.code }}.png"
+                         class="player-photo"
+                         style="width: 40px; height: 40px; border-radius: 50%;"
+                         onerror="this.src='{{ asset('img/premier-league-logo.png') }}'">
+                    <div style="text-align: left;">
+                        <div class="player-name"><strong>{{ p.first_name }} {{ p.second_name }}</strong></div>
+                    </div>
+                </div>
+            </td>
+            {# On utilise le dictionnaire teams passé par le contrôleur #}
+            <td>{{ teams[p.team] }}</td>
+            <td style="text-align: right; font-weight: bold; color: var(--pl-accent);">
+                {{ attribute(p, key) }}
+            </td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>

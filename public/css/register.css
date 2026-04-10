@@ -1,0 +1,170 @@
+/* ------------------------------
+   BACKGROUND
+-------------------------------- */
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: #12001d;
+    min-height: 100vh;
+    overflow-y: auto;
+}
+
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        linear-gradient(120deg, rgba(93, 0, 168, 0.6), rgba(255, 0, 153, 0.4)),
+        url('../img/pl-background.jpg') center/cover no-repeat;
+    filter: blur(10px);
+    z-index: -1;
+}
+
+/* ------------------------------
+   REGISTER CARD
+-------------------------------- */
+.register-card {
+    width: 420px;
+    padding: 35px;
+    margin: 90px auto;
+    border-radius: 18px;
+
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+    color: white;
+    animation: fadeIn 0.8s ease;
+}
+
+h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+.subtitle {
+    margin-bottom: 25px;
+}
+
+.input-group select option {
+    background: #fff !important;
+    color: #000 !important;
+}
+
+.clubs-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 15px;
+}
+
+.club-card {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+    padding: 15px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.25s;
+}
+
+.club-card:hover {
+    background: rgba(255, 255, 255, 0.22);
+    transform: scale(1.05);
+}
+
+.club-card input {
+    display: none;
+}
+
+.club-card img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+/* Effet sélection */
+.club-card input:checked+img {
+    filter: drop-shadow(0 0 8px #ff00c8);
+    transform: scale(1.15);
+}
+
+
+/* ------------------------------
+   ANIMATION
+-------------------------------- */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ------------------------------
+   NOUVEAUX STYLES
+-------------------------------- */
+.country-section {
+    text-align: center;
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.country-section label {
+    width: 100%;
+}
+
+.country-section select {
+    width: 60%;
+    text-align: center;
+}
+
+.register-btn {
+    width: 60%;
+    display: block;
+    margin: 30px auto 0;
+    padding: 15px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #ff0080, #7928ca);
+    color: white;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 0, 128, 0.4);
+}
+
+.register-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(255, 0, 128, 0.6);
+    background: linear-gradient(135deg, #ff0099, #8a3bd6);
+}
+
+.login-link {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.login-link a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.login-link a:hover {
+    color: #ff0080;
+    text-decoration: underline;
+}

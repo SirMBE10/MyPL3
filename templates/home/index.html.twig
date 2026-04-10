@@ -1,0 +1,93 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Premier League - Accueil{% endblock %}
+
+{% block body %}
+    <video class="background-video" autoplay muted loop playsinline>
+        <source src="{{ asset('video/right.mp4') }}" type="video/mp4">
+    </video>
+
+    <main class="content">
+        <div class="page-overlay">
+
+            {# 1. GESTION DU MESSAGE DE BIENVENUE #}
+            {% if app.user %}
+                <h1>Bienvenue, {{ app.user.pseudo }} !</h1>
+                <p style="margin-bottom: 20px;">
+                    Supporter de : <strong>{{ app.user.clubFavori }}</strong> ({{ app.user.pays }})
+                </p>
+            {% else %}
+                <h1>Bienvenue, Fan de PL !</h1>
+                <p style="margin-bottom: 20px;">Connectez-vous pour suivre votre équipe favorite.</p>
+            {% endif %}
+
+            {# 2. SI CONNECTÉ : Affiche le match de son équipe (Big Card) #}
+            {% if app.user and nextMatch is not null %}
+                <div class="big-match-card">
+                    <div class="match-header">
+                        <span class="match-label">PROCHAIN MATCH DE VOTRE ÉQUIPE</span>
+                        <span class="match-venue">🏟 {{ nextMatch.venue }}</span>
+                    </div>
+
+                    <div class="match-content">
+                        <div class="team-block home-block">
+                            <span class="big-rank">#{{ nextMatch.home.rank }}</span>
+                            <img src="{{ asset('img/clubs/' ~ nextMatch.home.logo) }}"
+                                 class="big-logo" style="width:80px; height:80px; object-fit:contain;">
+                            <div class="team-details">
+                                <span class="team-name">{{ nextMatch.home.name }}</span>
+                                <div class="form-badges">
+                                    {% for r in nextMatch.home.form %}
+                                        <span class="form-badge form-{{ r }}">{{ r }}</span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="match-info-center">
+                            <div class="match-date-big">{{ nextMatch.kickoff|date('d/m/Y') }}</div>
+                            <div class="match-time-big">{{ nextMatch.kickoff|date('H:i') }}</div>
+                            <div class="match-venue" style="font-size: 0.8rem; opacity: 0.8;">
+                                📍 {{ nextMatch.venue }}
+                            </div>
+                        </div>
+
+                        <div class="team-block away-block">
+                            <div class="team-details">
+                                <span class="team-name">{{ nextMatch.away.name }}</span>
+                                <div class="form-badges">
+                                    {% for r in nextMatch.away.form %}
+                                        <span class="form-badge form-{{ r }}">{{ r }}</span>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                            <img src="{{ asset('img/clubs/' ~ nextMatch.away.logo) }}"
+                                 class="big-logo" style="width:80px; height:80px; object-fit:contain;">
+                            <span class="big-rank">#{{ nextMatch.away.rank }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                {# 3. SI NON CONNECTÉ : Affiche les 3 prochaines rencontres #}
+            {% elseif not app.user %}
+                <h3 class="next-match-title" style="margin-top: 30px;">PROCHAINES RENCONTRES</h3>
+                <div class="match-list">
+                    {% for match in upcomingMatches %}
+                        <div class="match-row">
+                            <div class="team-block left-team">
+                                <img src="{{ asset('img/clubs/' ~ clubLogos[match.home_team]) }}" class="club-small">
+                                <span class="match-team">{{ match.home_team }}</span>
+                            </div>
+                            <div class="score-block">VS</div>
+                            <div class="team-block right-team">
+                                <span class="match-team">{{ match.away_team }}</span>
+                                <img src="{{ asset('img/clubs/' ~ clubLogos[match.away_team]) }}" class="club-small">
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+        </div>
+    </main>
+{% endblock %}

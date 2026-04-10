@@ -1,0 +1,79 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <main class="content">
+        <div class="login-container" style="max-width: 600px; margin: 40px auto; background: rgba(255,255,255,0.05); padding: 30px; border-radius: 20px;">
+            <h2 class="section-title">Mon Profil</h2>
+
+            <form method="POST" enctype="multipart/form-data">
+
+                {# Bloc Photo #}
+                <div class="form-group" style="text-align: center; margin-bottom: 30px;">
+                    <div style="width: 120px; height: 120px; border-radius: 50%; border: 3px solid var(--pl-accent); margin: 0 auto; background: #222; display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 0 20px rgba(223, 0, 107, 0.3);">
+                        {% if user.profilePicture %}
+                            <img src="{{ asset('uploads/profiles/' ~ user.profilePicture) }}" style="width: 100%; height: 100%; object-fit: cover;">
+                        {% else %}
+                            <i class="fas fa-user" style="color: #555; font-size: 3.5rem;"></i>
+                        {% endif %}
+                    </div>
+                    <label for="photo-upload" style="display: inline-block; margin-top: 15px; cursor: pointer; color: var(--pl-accent); font-weight: bold;">
+                        <i class="fas fa-camera"></i> Changer ma photo
+                    </label>
+                    <input type="file" name="photo" id="photo-upload" style="display: none;">
+                </div>
+
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label style="color: white; display: block; margin-bottom: 8px;">Pseudo</label>
+                    <input type="text" name="pseudo" value="{{ user.pseudo }}" class="form-input-pl" style="width: 100%;">
+                </div>
+
+                <div class="form-group" style="margin-bottom: 20px;">
+                    <label style="color: white; display: block; margin-bottom: 8px;">Club Favori</label>
+                    <select name="club" id="club-select" class="form-input-pl" style="width: 100%;">
+                        <option value="Arsenal" {{ user.clubFavori == 'Arsenal' ? 'selected' }}>Arsenal</option>
+                        <option value="Chelsea" {{ user.clubFavori == 'Chelsea' ? 'selected' }}>Chelsea</option>
+                        <option value="Liverpool" {{ user.clubFavori == 'Liverpool' ? 'selected' }}>Liverpool</option>
+                        <option value="Man City" {{ user.clubFavori == 'Man City' ? 'selected' }}>Manchester City</option>
+                        <option value="Man Utd" {{ user.clubFavori == 'Man Utd' ? 'selected' }}>Manchester United</option>
+                        <option value="Spurs" {{ user.clubFavori == 'Spurs' ? 'selected' }}>Tottenham Hotspur</option>
+                    </select>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 30px;">
+                    <label style="color: white; display: block; margin-bottom: 8px;">Joueur Préféré</label>
+                    <select name="player" id="player-select" class="form-input-pl" style="width: 100%;">
+                        <option value="{{ user.preferredPlayer }}">{{ user.preferredPlayer ?: '-- Choisir un joueur --' }}</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="login-btn" style="width: 100%;">Enregistrer les modifications</button>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        const playersByClub = {
+            "Arsenal": ["Saka", "Odegaard", "Rice", "Saliba"],
+            "Man Utd": ["Rashford", "Bruno Fernandes", "Mainoo", "Garnacho"],
+            "Man City": ["Haaland", "De Bruyne", "Foden", "Rodri"],
+            "Liverpool": ["Salah", "Van Dijk", "Luis Diaz", "Mac Allister"],
+            "Chelsea": ["Palmer", "Enzo", "Caicedo", "Jackson"],
+            "Spurs": ["Son", "Maddison", "Romero", "Vicario"]
+        };
+
+        document.getElementById('club-select').addEventListener('change', function() {
+            const club = this.value;
+            const playerSelect = document.getElementById('player-select');
+            playerSelect.innerHTML = '<option value="">-- Choisir un joueur --</option>';
+
+            if(playersByClub[club]) {
+                playersByClub[club].forEach(player => {
+                    const opt = document.createElement('option');
+                    opt.value = player;
+                    opt.innerHTML = player;
+                    playerSelect.appendChild(opt);
+                });
+            }
+        });
+    </script>
+{% endblock %}

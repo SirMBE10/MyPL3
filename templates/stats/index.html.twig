@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <main class="content">
+        <div class="page-overlay">
+            <h2>Statistiques Premier League</h2>
+
+            <div class="stats-tabs">
+                <button class="tab active" data-tab="scorers">Buteurs</button>
+                <button class="tab" data-tab="assists">Passeurs</button>
+                <button class="tab" data-tab="minutes">Minutes</button>
+                <button class="tab" data-tab="clean">Clean Sheets</button>
+            </div>
+
+            {# ONGLET BUTEURS #}
+            <div id="scorers" class="stats-table active">
+                {{ include('stats/_table.html.twig', { players: scorers, label: 'Buts', key: 'goals_scored', teams: teams }) }}
+            </div>
+
+            {# ONGLET PASSEURS #}
+            <div id="assists" class="stats-table">
+                {{ include('stats/_table.html.twig', { players: assists, label: 'Passes', key: 'assists', teams: teams }) }}
+            </div>
+
+            {# ONGLET MINUTES #}
+            <div id="minutes" class="stats-table">
+                {{ include('stats/_table.html.twig', { players: minutes, label: 'Minutes', key: 'minutes', teams: teams }) }}
+            </div>
+
+            {# ONGLET CLEAN SHEETS #}
+            <div id="clean" class="stats-table">
+                {{ include('stats/_table.html.twig', { players: cleansheets, label: 'Arrêts', key: 'clean_sheets', teams: teams }) }}
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.querySelectorAll(".tab").forEach(btn => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                document.querySelectorAll(".stats-table").forEach(t => t.classList.remove("active"));
+                document.getElementById(btn.dataset.tab).classList.add("active");
+            });
+        });
+    </script>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <main class="content">
+        <div class="page-overlay">
+            <h2 class="section-title">📽️ Résumés & Replays</h2>
+            <p style="text-align: center; opacity: 0.7; margin-bottom: 40px;">
+                Retrouvez les meilleurs moments de la saison et débattez en commentaires.
+            </p>
+
+            <div class="club-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px; padding: 20px;">
+                {% for video in videos %}
+                    <a href="{{ path('app_match_video_show', {'id': video.id}) }}" class="video-card" style="text-decoration: none; transition: transform 0.3s ease;">
+                        <div style="background: #1e1e2e; border-radius: 15px; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); height: 100%;">
+
+                            {# Miniature YouTube récupérée dynamiquement via l'ID #}
+                            <div style="position: relative;">
+                                <img src="https://img.youtube.com/vi/{{ video.youtubeId }}/maxresdefault.jpg"
+                                     alt="{{ video.title }}"
+                                     style="width: 100%; display: block;"
+                                     onerror="this.src='https://img.youtube.com/vi/{{ video.youtubeId }}/0.jpg'">
+
+                                <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(223, 0, 107, 0.8); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 15px rgba(0,0,0,0.5);">
+                                    <div style="width: 0; height: 0; border-top: 10px solid transparent; border-bottom: 10px solid transparent; border-left: 18px solid white; margin-left: 5px;"></div>
+                                </div>
+                            </div>
+
+                            <div style="padding: 20px;">
+                                <h3 style="color: white; font-size: 1.1rem; margin-bottom: 10px; line-height: 1.4;">{{ video.title }}</h3>
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px;">
+                                    <span style="color: var(--pl-accent); font-weight: bold; font-size: 0.8rem; text-transform: uppercase;">Highlights</span>
+                                    <span style="color: #888; font-size: 0.8rem;">💬 {{ video.comments|length }} comms</span>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                {% else %}
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 50px; background: rgba(255,255,255,0.05); border-radius: 20px;">
+                        <p style="font-size: 1.2rem; opacity: 0.5;">Aucun résumé vidéo n'est disponible pour le moment.</p>
+                        {% if is_granted('ROLE_ADMIN') %}
+                            <p style="color: var(--pl-accent); margin-top: 10px;">En tant qu'admin, ajoutez des vidéos dans la table <code>match_video</code> !</p>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </main>
+
+    <style>
+        .video-card:hover {
+            transform: translateY(-10px);
+        }
+        .video-card:hover h3 {
+            color: var(--pl-accent) !important;
+        }
+    </style>
+{% endblock %}

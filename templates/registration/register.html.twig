@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Register{% endblock %}
+
+{% block body %}
+    <main class="content">
+        <h1>Créer un compte</h1>
+
+        {# 1. LE FORMULAIRE DOIT COMMENCER ICI #}
+        {{ form_start(registrationForm) }}
+
+        <label style="color: white; display: block; margin-bottom: 10px;">Choisissez votre club de cœur :</label>
+
+        {# 2. Tes clubs sont maintenant BIEN à l'intérieur du formulaire #}
+        <div class="club-grid">
+            {% for child in registrationForm.clubFavori %}
+                <label class="club-card">
+                    {{ form_widget(child, {'attr': {'class': 'hidden-radio'}}) }}
+                    <div class="club-content">
+                        <img src="{{ asset('img/clubs/' ~ clubLogos[child.vars.label]) }}" width="50">
+                        <br>
+                        <span>{{ child.vars.label }}</span>
+                    </div>
+                </label>
+            {% endfor %}
+        </div>
+
+        <div class="form-inputs" style="margin-top: 20px;">
+            {{ form_row(registrationForm.pseudo) }}
+            {{ form_row(registrationForm.email) }}
+            {{ form_row(registrationForm.pays) }}
+            {{ form_row(registrationForm.plainPassword, { label: 'Mot de passe' }) }}
+            {{ form_row(registrationForm.agreeTerms, { label: 'J\'accepte les conditions' }) }}
+        </div>
+
+        <button type="submit" class="login-btn" style="margin-top: 20px; width: 100%; cursor: pointer;">
+            S'inscrire
+        </button>
+
+        {{ form_end(registrationForm) }}
+    </main>
+
+    {# Le petit script pour aider au clic #}
+    <script>
+        document.querySelectorAll('.club-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const radio = this.querySelector('input[type="radio"]');
+                if(radio) radio.checked = true;
+            });
+        });
+    </script>
+{% endblock %}
